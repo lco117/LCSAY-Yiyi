@@ -1,0 +1,8 @@
+Yiyi (译译), the LCSAY mascot. Copyright (c) 2026 lco117.
+
+Code (*.cs, *.shader): MIT License.
+Art assets (model, textures, materials, animations, controllers, prefabs, scene):
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0),
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Full texts: https://github.com/lco117/LCSAY-Yiyi
