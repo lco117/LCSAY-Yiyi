@@ -60,6 +60,7 @@ Yiyi still floats, follows and reacts to pats.
 | 4 | reading aloud | Talk |
 | 5 | heard someone else | Wink |
 | 6 | failed | Again |
+| 100–129 | picked by hand on LCSAY's Yiyi page (release after 1.5.3) | all 30 moods, in the order of `Acts` in `YiyiAvatarInstall.cs` |
 
 The same parameter works with your own model: add an Int `LCSAY_State` and animate it however you like.
 

@@ -28,6 +28,11 @@ namespace Lcsay.Yiyi.EditorTools
 
         // LCSAY_State 1..6 → 译译的动作（Mood 名）；顺序同气泡图集的行
         static readonly string[] StateMoods = { "Listening", "Translating", "Translated", "Talk", "Wink", "Again" };
+        // LCSAY「译译」页里手点的动作：100 + 序号。顺序和 LCSAY 的 avatar_state.ACTS 一致，只能往后加
+        const int ActBase = 100;
+        static readonly string[] Acts = { "Idle", "Hi", "Ok", "Huh", "Translating", "Again", "Love", "Cry", "Angry", "Shock",
+            "Awesome", "Sleep", "Wink", "Recording", "Talk", "Peek", "Wave", "Cheer", "Clap", "Dance",
+            "Spin", "Dizzy", "Shy", "Sad", "Smug", "Listening", "Loading", "Jump", "LookAround", "Translated" };
 
         [MenuItem("Yiyi/装到选中的模型 (Install on selected avatar)")]
         public static void InstallSelected()
@@ -267,6 +272,13 @@ namespace Lcsay.Yiyi.EditorTools
             {
                 var t = Any(sm, State(sm, "S" + (i + 1) + " " + StateMoods[i], Mood(StateMoods[i])), 0.12f);
                 t.AddCondition(AnimatorConditionMode.Equals, i + 1, "LCSAY_State");
+                t.AddCondition(AnimatorConditionMode.IfNot, 0, "Yiyi_Pat");
+            }
+
+            for (var i = 0; i < Acts.Length; i++)
+            {
+                var t = Any(sm, State(sm, "A" + i + " " + Acts[i], Mood(Acts[i])), 0.12f);
+                t.AddCondition(AnimatorConditionMode.Equals, ActBase + i, "LCSAY_State");
                 t.AddCondition(AnimatorConditionMode.IfNot, 0, "Yiyi_Pat");
             }
 

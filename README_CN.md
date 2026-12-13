@@ -57,6 +57,7 @@
 | 4 | 朗读中 | Talk |
 | 5 | 听到对方说话 | Wink |
 | 6 | 失败 | Again |
+| 100～129 | 在 LCSAY「译译」页手点的动作（1.5.3 之后的版本） | 全部 30 个，顺序见 `YiyiAvatarInstall.cs` 里的 `Acts` |
 
 用你自己的模型也行：加一个 Int 参数 `LCSAY_State`，动画随你接。
 
